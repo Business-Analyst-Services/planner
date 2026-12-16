@@ -88,9 +88,41 @@ main + .bas-band, .workspace ~ .bas-band { margin-top: 32px; }
   .period-switch button { flex: 1; padding: 9px 4px; }
   .row-week.period-quarter, .week-heading.compact[style] { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
   .bas-band { padding: 10px 16px; font-size: 9px; }
-  .group-header { flex-wrap: wrap; padding: 12px 16px; }
-  .group-header .view-tabs { width: 100%; padding: 0; border: 0; position: static; }
-  .view-tabs .view-tab { min-width: 0 !important; padding: 10px 6px !important; font-size: 14px !important; }
   .bas-word { font-size: 17px; }
   .bas-brand img { width: 36px; height: 36px; }
+}
+
+/* Standing top bar: identical on every page so the logo and the three view tabs never move.
+   Same height, padding and tab sizes everywhere; scrollbar space is always reserved so a
+   longer or shorter page does not shift the bar sideways. */
+html { scrollbar-gutter: stable; overflow-y: scroll; }
+header.bas-topbar {
+  position: sticky !important; top: 0; z-index: 60;
+  display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 20px;
+  height: 72px !important; min-height: 72px; padding: 0 24px !important; margin: 0 !important; box-sizing: border-box;
+  background: var(--bas-surface) !important; border-bottom: 1px solid var(--bas-line) !important; flex-wrap: nowrap !important;
+}
+header.bas-topbar .bas-brand { flex: none; }
+header.bas-topbar .view-tabs {
+  position: static !important; display: flex; gap: 8px; padding: 0 !important; margin: 0 !important;
+  background: none !important; border: 0 !important; box-shadow: none !important;
+}
+header.bas-topbar .view-tabs .view-tab {
+  width: 150px; min-width: 0 !important; min-height: 44px; height: 44px; padding: 0 12px !important;
+  font-size: 14px !important; line-height: 44px; box-sizing: border-box; white-space: nowrap;
+}
+.bas-subbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  min-height: 56px; padding: 8px 24px; background: var(--bas-surface); border-bottom: 1px solid var(--bas-line);
+}
+.bas-subbar .sub { margin: 0 !important; font-size: 12px; }
+.bas-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+/* Panels that stick while scrolling sit below the standing bar */
+.agenda-picker, .side-panel { top: 84px !important; }
+@media (max-width: 700px) {
+  header.bas-topbar { height: auto !important; min-height: 0; padding: 10px 12px !important; flex-wrap: wrap !important; gap: 10px; }
+  header.bas-topbar .view-tabs { width: 100%; }
+  header.bas-topbar .view-tabs .view-tab { flex: 1; width: auto; height: 40px; min-height: 40px; line-height: 40px; font-size: 13px !important; padding: 0 4px !important; }
+  .bas-subbar { padding: 8px 12px; }
+  .bas-subbar .sub { width: 100%; }
 }
