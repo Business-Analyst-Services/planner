@@ -10,22 +10,15 @@
 <link rel="stylesheet" href="/brand.css">
 </head>
 <body>
-<header class="app-header">
-  <div>
-    <a class="brand bas-brand" href="/" aria-label="BAS Planner home"><img src="/brand/bas-logo-96.png" alt="" width="44" height="44"><span class="bas-word"><b>BAS</b> Planner</span></a>
-    <div class="sub">Scrum sprints and Kanban flow, side by side with your week.</div>
-  </div>
-  <div class="header-actions">
+<header class="bas-topbar"><a class="brand bas-brand" href="/" aria-label="BAS Planner home"><img src="/brand/bas-logo-96.png" alt="" width="44" height="44"><span class="bas-word"><b>BAS</b> Planner</span></a><nav class="view-tabs" aria-label="Main views"><a id="plannermode" class="view-tab" href="/">Full Planner</a><a class="view-tab" href="/boards" aria-current="page">Boards</a><a class="view-tab" href="/circle">My Group</a></nav></header>
+<div class="bas-subbar">
+  <div class="sub">Scrum sprints and Kanban flow, side by side with your week.</div>
+  <div class="bas-actions">
     <span class="sync-status" id="syncstatus" role="status" aria-live="polite">● Saved on this device</span>
     <button id="exportboards">Export</button>
     <button id="importboards">Import</button>
   </div>
-</header>
-<nav class="view-tabs" aria-label="Main views">
-  <a class="view-tab" href="/">Full Planner</a>
-  <a class="view-tab" href="/boards" aria-current="page">Boards</a>
-  <a class="view-tab" href="/circle">My Group</a>
-</nav>
+</div>
 
 <div class="project-bar">
   <label class="project-picker">Project
